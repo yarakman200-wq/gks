@@ -1040,8 +1040,7 @@ hr {
 }
 
 .services-cards {
-  width: calc(100% - 40px);
-  max-width: 1200px;
+  width: 90%;
   margin: 32px auto 64px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1087,9 +1086,21 @@ hr {
 .services-card picture,
 .services-card img {
   display: block;
-  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: fill;
   object-position: center;
-  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.35s ease;
+  transition: filter 0.35s ease;
+}
+
+.services-card:hover picture img,
+.services-card:hover .ce-media img,
+.services-card:focus-within picture img,
+.services-card:focus-within .ce-media img {
+  filter: brightness(0.92) saturate(1);
+  transform: none;
 }
 
 .services-card .ce-bodytext,
@@ -1143,14 +1154,6 @@ hr {
 .services-card:focus-within {
   transform: translateY(-5px);
   box-shadow: 0 20px 42px rgba(15, 23, 42, 0.19);
-}
-
-.services-card:hover picture img,
-.services-card:hover .ce-media img,
-.services-card:focus-within picture img,
-.services-card:focus-within .ce-media img {
-  filter: brightness(0.88) saturate(1);
-  transform: scale(1.018);
 }
 
 .services-card:hover .ce-bodytext p,
