@@ -1,18 +1,21 @@
 console.log('WE LOVE TYPO3');
+
 // Job Card Toggle
-document.addEventListener('DOMContentLoaded', function() {
-    const jobToggles = document.querySelectorAll('.job-toggle');
-    
-    jobToggles.forEach(toggle => {
-        toggle.addEventListener('click', function(e) {
-            e.preventDefault();
-            const jobCard = this.closest('.job-card');
-            
-            if (jobCard) {
-                jobCard.classList.toggle('active');
-                this.setAttribute('aria-expanded', jobCard.classList.contains('active'));
-            }
-        });
+(function () {
+    document.addEventListener('click', function (event) {
+        const toggle = event.target.closest('.job-toggle');
+
+        if (!toggle) {
+            return;
+        }
+
+        const jobCard = toggle.closest('.job-card');
+
+        if (jobCard) {
+            event.preventDefault();
+            const isActive = jobCard.classList.toggle('active');
+            toggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        }
     });
-});
+})();
 

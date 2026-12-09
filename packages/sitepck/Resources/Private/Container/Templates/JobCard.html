@@ -4,13 +4,13 @@
 <div class="job-card">
     <div class="job-card__top">
         <button class="job-toggle" type="button" aria-expanded="false">
-            <div class="job-toggle__title">
+            <span class="job-toggle__title">
                 <!-- Badge und Titel aus colPos 1300 -->
                 <f:for each="{children_1300}" as="record">
                     <f:format.html>{record.bodytext}</f:format.html>
                 </f:for>
-            </div>
-            <span class="job-toggle__icon"><i class="fa-solid fa-chevron-down"></i></span>
+            </span>
+            <span class="job-toggle__icon" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
         </button>
     </div>
 
@@ -45,22 +45,5 @@
         </f:for>
     </div>
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const jobCards = document.querySelectorAll('.job-card');
-    
-    jobCards.forEach(card => {
-        const toggle = card.querySelector('.job-toggle');
-        if (toggle) {
-            toggle.addEventListener('click', function(e) {
-                e.preventDefault();
-                card.classList.toggle('active');
-                this.setAttribute('aria-expanded', card.classList.contains('active'));
-            });
-        }
-    });
-});
-</script>
 
 </html>

@@ -1228,6 +1228,16 @@ hr {
   }
 }
 
+@media (max-width: 600px) {
+
+
+  .services-card {
+    aspect-ratio: 12 / 10;
+    min-height: 0;
+  }
+
+}
+
 .vorteile {
   margin: 10px auto;
   width: 90%;
@@ -1563,13 +1573,16 @@ height: 72% !important;
   max-height: 0;
   overflow: hidden;
   opacity: 0;
-  transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease;
+  visibility: hidden;
+  transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease, visibility 0s linear 0.35s;
 }
 
 .job-card.active .job-card__details {
-  max-height: 500px;
+  max-height: 2000px;
   opacity: 1;
+  visibility: visible;
   margin-top: 0.75rem;
+  transition-delay: 0s;
 }
 
 .job-card__content {
