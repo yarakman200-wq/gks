@@ -1228,7 +1228,7 @@ hr {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 400px) {
 
 
   .services-card {
@@ -1495,6 +1495,7 @@ height: 72% !important;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  width: 100%;
   flex: 1;
   background: none;
   border: 0;

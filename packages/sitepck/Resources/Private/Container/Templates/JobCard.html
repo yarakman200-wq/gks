@@ -44,6 +44,27 @@
             <f:format.html>{record.bodytext}</f:format.html>
         </f:for>
     </div>
+
+    <script>
+    (function () {
+        const card = document.currentScript.closest('.job-card');
+        const toggle = card.querySelector('.job-toggle');
+        const details = card.querySelector('.job-card__details');
+
+        if (!toggle || !details) {
+            return;
+        }
+
+        toggle.addEventListener('click', function (event) {
+            event.preventDefault();
+            const isActive = card.classList.toggle('active');
+            toggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+            details.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        });
+
+        details.setAttribute('aria-hidden', 'true');
+    })();
+    </script>
 </div>
 
 </html>
